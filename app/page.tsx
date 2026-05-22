@@ -537,7 +537,7 @@ export default function Home() {
           scrolled ? "border-b border-white/5 bg-black/70 backdrop-blur-xl" : "bg-transparent"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-12">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-12">
           <div className="flex items-center gap-3">
             <LogoMark />
             <span className="hidden text-sm font-medium tracking-wide md:inline">
@@ -568,19 +568,19 @@ export default function Home() {
         </div>
       </nav>
 
-      <section ref={heroRef} className="relative flex min-h-screen items-center overflow-hidden py-28 sm:py-32">
+      <section ref={heroRef} className="relative flex min-h-[740px] items-start overflow-hidden pb-20 pt-28 sm:min-h-screen sm:items-center sm:py-32">
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.15),_transparent_50%)]" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_rgba(34,211,238,0.08),_transparent_60%)]" />
           <EnergyGridBackdrop />
         </div>
 
-        <motion.div style={{ y: heroY, opacity: heroOpacity }} className="mx-auto w-full max-w-7xl px-6 lg:px-12">
+        <motion.div style={{ y: heroY, opacity: heroOpacity }} className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-12">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE }}
-            className="mb-6 text-xs font-medium uppercase tracking-[0.4em] text-cyan-300/70"
+            className="mb-5 max-w-[18rem] text-[11px] font-medium uppercase tracking-[0.32em] text-cyan-300/70 sm:max-w-none sm:text-xs sm:tracking-[0.4em]"
           >
             {t.hero.eyebrow}
           </motion.p>
@@ -589,7 +589,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
-            className="max-w-5xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
+            className="max-w-5xl text-[3.15rem] font-semibold leading-[0.98] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
           >
             {t.hero.title1}
             <br />
@@ -602,7 +602,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.25 }}
-            className="mt-8 max-w-2xl text-base leading-relaxed text-gray-400 sm:text-lg md:text-xl"
+            className="mt-6 max-w-2xl text-base leading-relaxed text-gray-400 sm:mt-8 sm:text-lg md:text-xl"
           >
             {t.hero.subtitle}
           </motion.p>
@@ -611,18 +611,18 @@ export default function Home() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.4 }}
-            className="mt-12 flex flex-col gap-3 sm:flex-row"
+            className="mt-9 flex flex-col gap-3 sm:mt-12 sm:flex-row"
           >
             <button
               onClick={() => roiRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-base font-medium text-black transition-all duration-300 hover:bg-gray-100 hover:shadow-[0_0_40px_rgba(255,255,255,0.25)]"
+              className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-base font-medium text-black transition-all duration-300 hover:bg-gray-100 hover:shadow-[0_0_40px_rgba(255,255,255,0.25)]"
             >
               {t.hero.cta}
               <Arrow />
             </button>
             <a
               href="#platform"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-8 py-4 text-base font-medium text-white backdrop-blur-sm transition-all duration-300 hover:border-white/30 hover:bg-white/[0.05]"
+              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-8 py-4 text-base font-medium text-white backdrop-blur-sm transition-all duration-300 hover:border-white/30 hover:bg-white/[0.05]"
             >
               {t.hero.ctaGhost}
             </a>
@@ -633,7 +633,7 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
+          className="absolute bottom-7 left-1/2 -translate-x-1/2 sm:bottom-10"
         >
           <div className="flex h-10 w-6 items-start justify-center rounded-full border border-white/20 p-1.5">
             <motion.div
@@ -645,13 +645,13 @@ export default function Home() {
         </motion.div>
       </section>
 
-      <section id="ecosystem" className="relative border-t border-white/5 px-5 py-24 sm:px-6 lg:px-12">
+      <section id="ecosystem" className="relative border-t border-white/5 px-5 py-16 sm:px-6 sm:py-24 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <motion.div {...fadeUp} className="mb-10 max-w-4xl">
             <p className="mb-4 text-xs font-medium uppercase tracking-[0.32em] text-cyan-300/70 sm:tracking-[0.4em]">
               {t.media.eyebrow}
             </p>
-            <h2 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-6xl">
+            <h2 className="max-w-3xl text-[2rem] font-semibold leading-tight tracking-tight sm:text-4xl md:text-6xl">
               {t.media.title}
             </h2>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-gray-400 md:text-lg">
@@ -659,7 +659,7 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
             {MEDIA_IMAGES.map((image, index) => (
               <EnergyPhotoCard
                 key={image.src}
@@ -671,19 +671,19 @@ export default function Home() {
             ))}
           </div>
 
-          <motion.p {...fadeUp} className="mt-10 max-w-5xl text-2xl leading-relaxed text-white/85 sm:text-3xl">
+          <motion.p {...fadeUp} className="mt-8 max-w-5xl text-xl leading-relaxed text-white/85 sm:mt-10 sm:text-3xl">
             {t.media.caption}
           </motion.p>
         </div>
       </section>
 
-      <section id="bess" className="relative border-t border-white/5 px-5 py-24 sm:px-6 lg:px-12">
+      <section id="bess" className="relative border-t border-white/5 px-5 py-16 sm:px-6 sm:py-24 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <motion.div {...fadeUp} className="mb-10 max-w-4xl">
             <p className="mb-4 text-xs font-medium uppercase tracking-[0.32em] text-cyan-300/70 sm:tracking-[0.4em]">
               {t.storage.eyebrow}
             </p>
-            <h2 className="max-w-4xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-6xl">
+            <h2 className="max-w-4xl text-[2rem] font-semibold leading-tight tracking-tight sm:text-4xl md:text-6xl">
               {t.storage.title}
             </h2>
             <p className="mt-6 max-w-4xl text-base leading-relaxed text-gray-400 md:text-lg">
@@ -691,7 +691,7 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
             {BESS_IMAGES.map((image, index) => (
               <EnergyPhotoCard
                 key={image.src}
@@ -703,17 +703,17 @@ export default function Home() {
             ))}
           </div>
 
-          <motion.p {...fadeUp} className="mt-10 max-w-5xl text-2xl leading-relaxed text-white/85 sm:text-3xl">
+          <motion.p {...fadeUp} className="mt-8 max-w-5xl text-xl leading-relaxed text-white/85 sm:mt-10 sm:text-3xl">
             {t.storage.caption}
           </motion.p>
         </div>
       </section>
 
-      <section id="platform" className="relative border-t border-white/5 px-6 py-32 lg:px-12">
+      <section id="platform" className="relative border-t border-white/5 px-5 py-16 sm:px-6 sm:py-32 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <motion.div {...fadeUp} className="mb-20 max-w-3xl">
+          <motion.div {...fadeUp} className="mb-10 max-w-3xl sm:mb-20">
             <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-cyan-300/70">Platform</p>
-            <h2 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+            <h2 className="text-[2rem] font-semibold leading-tight tracking-tight sm:text-4xl md:text-6xl">
               {t.pillars.title}
             </h2>
           </motion.div>
@@ -740,21 +740,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="roi" ref={roiRef} className="relative border-t border-white/5 px-6 py-32 lg:px-12">
+      <section id="roi" ref={roiRef} className="relative border-t border-white/5 px-5 py-16 sm:px-6 sm:py-32 lg:px-12">
         <div className="mx-auto max-w-6xl">
-          <motion.div {...fadeUp} className="mb-16 text-center">
+          <motion.div {...fadeUp} className="mb-10 text-left sm:mb-16 sm:text-center">
             <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-cyan-300/70">
               {t.roi.eyebrow}
             </p>
-            <h2 className="mb-6 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+            <h2 className="mb-5 text-[2rem] font-semibold leading-tight tracking-tight sm:mb-6 sm:text-4xl md:text-6xl">
               {t.roi.title}
             </h2>
-            <p className="mx-auto max-w-2xl text-lg text-gray-400">{t.roi.subtitle}</p>
+            <p className="max-w-2xl text-base leading-relaxed text-gray-400 sm:mx-auto sm:text-lg">{t.roi.subtitle}</p>
           </motion.div>
 
           <motion.div
             {...fadeUp}
-            className="rounded-[32px] border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 backdrop-blur-xl md:p-12"
+            className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-5 backdrop-blur-xl sm:p-8 md:p-12"
           >
             <div className="grid gap-5 md:grid-cols-2">
               <PremiumInput type="number" placeholder={t.roi.bill} value={monthlyBill} onChange={setMonthlyBill} />
@@ -763,10 +763,10 @@ export default function Home() {
               <PremiumInput type="number" placeholder={t.roi.peak} value={peakDemand} onChange={setPeakDemand} />
             </div>
 
-            <div className="mt-10 text-center">
+            <div className="mt-6 text-center sm:mt-10">
               <button
                 onClick={() => setShowResult(true)}
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-10 py-4 text-base font-medium text-black transition-all duration-300 hover:bg-gray-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)]"
+                className="group inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-10 py-4 text-base font-medium text-black transition-all duration-300 hover:bg-gray-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] sm:w-auto"
               >
                 {t.roi.analyze}
                 <Arrow />
@@ -843,20 +843,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="dashboard" className="relative overflow-hidden border-t border-white/5 px-6 py-32 lg:px-12">
+      <section id="dashboard" className="relative overflow-hidden border-t border-white/5 px-5 py-16 sm:px-6 sm:py-32 lg:px-12">
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(34,211,238,0.05),_transparent_70%)]" />
         </div>
 
         <div className="mx-auto max-w-7xl">
-          <motion.div {...fadeUp} className="mb-16 max-w-3xl">
+          <motion.div {...fadeUp} className="mb-10 max-w-3xl sm:mb-16">
             <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-cyan-300/70">
               {t.dashboard.eyebrow}
             </p>
-            <h2 className="mb-6 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+            <h2 className="mb-5 text-[2rem] font-semibold leading-tight tracking-tight sm:mb-6 sm:text-4xl md:text-6xl">
               {t.dashboard.title}
             </h2>
-            <p className="text-lg text-gray-400">{t.dashboard.subtitle}</p>
+            <p className="text-base leading-relaxed text-gray-400 sm:text-lg">{t.dashboard.subtitle}</p>
           </motion.div>
 
           <motion.div
@@ -864,7 +864,7 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, ease: EASE }}
-            className="relative overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-6 backdrop-blur-2xl md:p-10"
+            className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-4 backdrop-blur-2xl sm:p-6 md:p-10"
           >
             <div className="grid gap-6 lg:grid-cols-3">
               <div className="space-y-4 lg:col-span-1">
@@ -880,15 +880,15 @@ export default function Home() {
               </div>
 
               <div className="lg:col-span-2">
-                <div className="rounded-3xl border border-white/10 bg-black/40 p-6 backdrop-blur-sm">
-                  <div className="mb-6 flex items-center justify-between gap-4">
+                <div className="rounded-3xl border border-white/10 bg-black/40 p-4 backdrop-blur-sm sm:p-6">
+                  <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     <h4 className="text-lg font-semibold">{t.roi.monthlyTitle}</h4>
                     <div className="flex items-center gap-4 text-xs text-gray-400">
                       <LegendDot className="bg-cyan-400" label="Solar" />
                       <LegendDot className="bg-white/40" label="Grid" />
                     </div>
                   </div>
-                  <div className="h-[320px]">
+                  <div className="h-[260px] sm:h-[320px]">
                     <ResponsiveContainer
                       width="100%"
                       height="100%"
@@ -920,17 +920,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="relative border-t border-white/5 px-6 py-32 lg:px-12">
+      <section id="contact" className="relative border-t border-white/5 px-5 py-16 sm:px-6 sm:py-32 lg:px-12">
         <div className="mx-auto max-w-4xl">
-          <motion.div {...fadeUp} className="mb-12 text-center">
+          <motion.div {...fadeUp} className="mb-10 text-left sm:mb-12 sm:text-center">
             <p className="mb-4 text-xs font-medium uppercase tracking-[0.4em] text-cyan-300/70">
               {t.lead.eyebrow}
             </p>
-            <h2 className="mb-6 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+            <h2 className="mb-5 text-[2rem] font-semibold leading-tight tracking-tight sm:mb-6 sm:text-4xl md:text-6xl">
               {t.lead.title}
             </h2>
-            <p className="text-lg text-gray-400">{t.lead.subtitle}</p>
-            <div className="mt-6 flex flex-col items-center justify-center gap-3 text-sm text-gray-400 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3">
+            <p className="text-base leading-relaxed text-gray-400 sm:text-lg">{t.lead.subtitle}</p>
+            <div className="mt-6 flex flex-col items-start justify-center gap-3 rounded-3xl border border-white/10 bg-white/[0.03] p-5 text-sm text-gray-400 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3 sm:border-0 sm:bg-transparent sm:p-0">
               <span>
                 {t.lead.directContact}: {CONTACT_PERSON}
               </span>
@@ -945,7 +945,7 @@ export default function Home() {
 
           <motion.div
             {...fadeUp}
-            className="rounded-[32px] border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-8 backdrop-blur-xl md:p-12"
+            className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-5 backdrop-blur-xl sm:p-8 md:p-12"
           >
             <div className="grid gap-5 md:grid-cols-2">
               <PremiumInput type="text" placeholder={`${t.lead.name} *`} value={name} onChange={setName} autoComplete="name" />
@@ -954,11 +954,11 @@ export default function Home() {
               <PremiumInput type="tel" placeholder={t.lead.phone} value={phone} onChange={setPhone} autoComplete="tel" />
             </div>
 
-            <div className="mt-10 text-center">
+            <div className="mt-6 text-center sm:mt-10">
               <button
                 onClick={submitLead}
                 disabled={status === "loading"}
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-10 py-4 text-base font-medium text-black transition-all duration-300 hover:bg-gray-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+                className="group inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-10 py-4 text-base font-medium text-black transition-all duration-300 hover:bg-gray-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none sm:w-auto"
               >
                 {status === "loading" ? t.lead.submitting : t.lead.submit}
                 {status !== "loading" && <Arrow />}
@@ -1059,7 +1059,7 @@ function PremiumInput({
       value={value}
       onChange={(event) => onChange(event.target.value)}
       autoComplete={autoComplete}
-      className="w-full rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4 text-white outline-none transition-all duration-300 placeholder:text-gray-500 hover:border-white/20 focus:border-cyan-400/50 focus:bg-white/[0.04] focus:shadow-[0_0_30px_rgba(34,211,238,0.1)]"
+      className="min-h-14 w-full rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-4 text-base text-white outline-none transition-all duration-300 placeholder:text-gray-500 hover:border-white/20 focus:border-cyan-400/50 focus:bg-white/[0.04] focus:shadow-[0_0_30px_rgba(34,211,238,0.1)] sm:px-5"
     />
   );
 }
@@ -1081,20 +1081,20 @@ function EnergyPhotoCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.65, ease: EASE, delay }}
-      className="group overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03]"
+      className="group w-[82vw] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] md:w-auto"
     >
-      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/11]">
+      <div className="relative aspect-[5/4] overflow-hidden sm:aspect-[16/11]">
         <Image
           src={image.src}
           alt={image.alt}
           fill
-          sizes="(min-width: 768px) 33vw, 100vw"
+          sizes="(min-width: 768px) 33vw, 82vw"
           className="object-cover transition duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-5">
+        <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
           <figcaption className="text-lg font-semibold text-white">{label}</figcaption>
-          <p className="mt-2 text-sm leading-relaxed text-white/70">{desc}</p>
+          <p className="mt-2 text-sm leading-relaxed text-white/75">{desc}</p>
         </div>
       </div>
     </motion.figure>
@@ -1117,7 +1117,7 @@ function PremiumSelect({
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full appearance-none rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4 text-white outline-none transition-all duration-300 hover:border-white/20 focus:border-cyan-400/50 focus:bg-white/[0.04] [&>option]:bg-black"
+        className="min-h-14 w-full appearance-none rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-4 text-base text-white outline-none transition-all duration-300 hover:border-white/20 focus:border-cyan-400/50 focus:bg-white/[0.04] sm:px-5 [&>option]:bg-black"
       >
         <option value="" disabled>
           {placeholder}
@@ -1151,7 +1151,7 @@ function KpiCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: EASE, delay }}
-      className={`group relative overflow-hidden rounded-3xl border p-6 backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] ${
+      className={`group relative overflow-hidden rounded-3xl border p-5 backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] sm:p-6 ${
         accent
           ? "border-cyan-400/20 bg-gradient-to-b from-cyan-500/[0.08] to-cyan-500/[0.01]"
           : "border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent hover:border-white/20"
@@ -1159,7 +1159,7 @@ function KpiCard({
     >
       <p className="mb-4 text-xs uppercase tracking-wider text-gray-500">{label}</p>
       <div className="flex items-baseline gap-1">
-        <h3 className={`text-4xl font-semibold tracking-tight ${accent ? "text-cyan-100" : ""}`}>{value}</h3>
+        <h3 className={`text-3xl font-semibold tracking-tight sm:text-4xl ${accent ? "text-cyan-100" : ""}`}>{value}</h3>
         {unit && <span className="text-base text-gray-500">{unit}</span>}
       </div>
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -1181,7 +1181,7 @@ function LiveStat({
   const dotColor = accent === "cyan" ? "bg-cyan-400" : accent === "green" ? "bg-emerald-400" : "bg-white";
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/30 p-5 backdrop-blur-sm">
+    <div className="rounded-2xl border border-white/10 bg-black/30 p-4 backdrop-blur-sm sm:p-5">
       <div className="mb-2 flex items-center justify-between gap-4">
         <span className="text-xs uppercase tracking-wider text-gray-500">{label}</span>
         <span className="flex items-center gap-1.5 text-[10px] text-gray-500">
