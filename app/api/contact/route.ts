@@ -39,6 +39,11 @@ const getClientKey = (request: Request) => {
 
 const checkRateLimit = (key: string) => {
   const now = Date.now();
+
+  for (const [k, v] of rateLimitStore) {
+    if (v.resetAt <= now) rateLimitStore.delete(k);
+  }
+
   const current = rateLimitStore.get(key);
 
   if (!current || current.resetAt <= now) {
