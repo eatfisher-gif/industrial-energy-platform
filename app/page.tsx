@@ -82,6 +82,7 @@ const CONTENT: Record<
       directEmail: string;
     };
     footer: { tagline: string; rights: string };
+    industries: string[];
   }
 > = {
   en: {
@@ -172,6 +173,7 @@ const CONTENT: Record<
       tagline: "Industrial energy intelligence for Vietnam's next decade.",
       rights: "All rights reserved.",
     },
+    industries: ["CNC Manufacturing", "Plastic Injection", "Cold Storage", "Metal Processing", "Chemical Factory"],
   },
   zh: {
     nav: { product: "平台", roi: "投報", dashboard: "智能中心", contact: "聯繫" },
@@ -258,6 +260,7 @@ const CONTENT: Record<
       tagline: "為越南下一個十年打造的工業能源智能。",
       rights: "版權所有。",
     },
+    industries: ["CNC 加工", "塑料射出", "冷鏈冷凍", "金屬加工", "化工廠"],
   },
   vi: {
     nav: { product: "Nền tảng", roi: "ROI", dashboard: "Trung tâm", contact: "Liên hệ" },
@@ -347,16 +350,9 @@ const CONTENT: Record<
       tagline: "Trí tuệ năng lượng công nghiệp cho thập kỷ tới của Việt Nam.",
       rights: "Bảo lưu mọi quyền.",
     },
+    industries: ["Gia công CNC", "Nhựa phun ép", "Kho lạnh", "Gia công kim loại", "Nhà máy hóa chất"],
   },
 };
-
-const INDUSTRIES = [
-  "CNC Manufacturing",
-  "Plastic Injection",
-  "Cold Storage",
-  "Metal Processing",
-  "Chemical Factory",
-];
 
 const CONTACT_PERSON = "Joseph Lee";
 const CONTACT_PHONE = "0908 421 410";
@@ -425,10 +421,22 @@ export default function Home() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [statusMsg, setStatusMsg] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const roiRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const t = CONTENT[language];
+
+  const resetContactStatus = () => {
+    if (status === "error") {
+      setStatus("idle");
+      setStatusMsg("");
+    }
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -546,7 +554,7 @@ export default function Home() {
           </div>
 
           <div className="hidden items-center gap-8 lg:flex">
-            <NavLink href="#platform">{t.nav.product}</NavLink>
+            <NavLink href="#ecosystem">{t.nav.product}</NavLink>
             <NavLink href="#roi">{t.nav.roi}</NavLink>
             <NavLink href="#dashboard">{t.nav.dashboard}</NavLink>
             <NavLink href="#contact">{t.nav.contact}</NavLink>
@@ -564,8 +572,45 @@ export default function Home() {
                 {lng === "en" ? "EN" : lng === "zh" ? "中" : "VI"}
               </button>
             ))}
+            <button
+              aria-label="Toggle menu"
+              onClick={() => setMobileNavOpen((prev) => !prev)}
+              className="ml-1 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition hover:bg-white/10 lg:hidden"
+            >
+              {mobileNavOpen ? (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
+                  <path d="M4 8h16M4 16h16" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
+
+        {mobileNavOpen && (
+          <div className="border-t border-white/5 bg-black/90 px-5 py-4 backdrop-blur-xl lg:hidden">
+            <div className="flex flex-col gap-1">
+              {[
+                { href: "#ecosystem", label: t.nav.product },
+                { href: "#roi", label: t.nav.roi },
+                { href: "#dashboard", label: t.nav.dashboard },
+                { href: "#contact", label: t.nav.contact },
+              ].map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileNavOpen(false)}
+                  className="rounded-xl px-4 py-3 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-white"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </nav>
 
       <section ref={heroRef} className="relative flex min-h-[740px] items-start overflow-hidden pb-20 pt-28 sm:min-h-screen sm:items-center sm:py-32">
@@ -759,14 +804,19 @@ export default function Home() {
             <div className="grid gap-5 md:grid-cols-2">
               <PremiumInput type="number" placeholder={t.roi.bill} value={monthlyBill} onChange={setMonthlyBill} />
               <PremiumInput type="number" placeholder={t.roi.size} value={factorySize} onChange={setFactorySize} />
-              <PremiumSelect placeholder={t.roi.industry} value={industry} onChange={setIndustry} options={INDUSTRIES} />
+              <PremiumSelect placeholder={t.roi.industry} value={industry} onChange={setIndustry} options={t.industries} />
               <PremiumInput type="number" placeholder={t.roi.peak} value={peakDemand} onChange={setPeakDemand} />
             </div>
 
             <div className="mt-6 text-center sm:mt-10">
               <button
-                onClick={() => setShowResult(true)}
-                className="group inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-10 py-4 text-base font-medium text-black transition-all duration-300 hover:bg-gray-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] sm:w-auto"
+                onClick={() => {
+                  if (toNum(monthlyBill) > 0 && toNum(peakDemand) > 0) {
+                    setShowResult(true);
+                  }
+                }}
+                disabled={toNum(monthlyBill) === 0 || toNum(peakDemand) === 0}
+                className="group inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-10 py-4 text-base font-medium text-black transition-all duration-300 hover:bg-gray-100 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none sm:w-auto"
               >
                 {t.roi.analyze}
                 <Arrow />
@@ -948,10 +998,10 @@ export default function Home() {
             className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-5 backdrop-blur-xl sm:p-8 md:p-12"
           >
             <div className="grid gap-5 md:grid-cols-2">
-              <PremiumInput type="text" placeholder={`${t.lead.name} *`} value={name} onChange={setName} autoComplete="name" />
-              <PremiumInput type="text" placeholder={`${t.lead.company} *`} value={company} onChange={setCompany} autoComplete="organization" />
-              <PremiumInput type="email" placeholder={`${t.lead.email} *`} value={email} onChange={setEmail} autoComplete="email" />
-              <PremiumInput type="tel" placeholder={t.lead.phone} value={phone} onChange={setPhone} autoComplete="tel" />
+              <PremiumInput type="text" placeholder={`${t.lead.name} *`} value={name} onChange={(v) => { setName(v); resetContactStatus(); }} autoComplete="name" />
+              <PremiumInput type="text" placeholder={`${t.lead.company} *`} value={company} onChange={(v) => { setCompany(v); resetContactStatus(); }} autoComplete="organization" />
+              <PremiumInput type="email" placeholder={`${t.lead.email} *`} value={email} onChange={(v) => { setEmail(v); resetContactStatus(); }} autoComplete="email" />
+              <PremiumInput type="tel" placeholder={t.lead.phone} value={phone} onChange={(v) => { setPhone(v); resetContactStatus(); }} autoComplete="tel" />
             </div>
 
             <div className="mt-6 text-center sm:mt-10">
@@ -1117,7 +1167,7 @@ function PremiumSelect({
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="min-h-14 w-full appearance-none rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-4 text-base text-white outline-none transition-all duration-300 hover:border-white/20 focus:border-cyan-400/50 focus:bg-white/[0.04] sm:px-5 [&>option]:bg-black"
+        className={`min-h-14 w-full appearance-none rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-4 text-base outline-none transition-all duration-300 hover:border-white/20 focus:border-cyan-400/50 focus:bg-white/[0.04] sm:px-5 [&>option]:bg-black ${value === "" ? "text-gray-500" : "text-white"}`}
       >
         <option value="" disabled>
           {placeholder}
